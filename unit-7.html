@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Information Study: Computers &amp; Logic | الباشمبرمج</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Cairo:wght@600;800&display=swap">
+    <style>
+        :root {
+            --bg: #fff7e0;
+            --ink: #111;
+            --card: #fff;
+            --y: #ffe14d;
+            --p: #ff6fb5;
+            --c: #5ce1e6;
+            --g: #a3f26b;
+            --sh: #111;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #1b1830;
+                --ink: #f6f3ff;
+                --card: #2a2547;
+                --sh: #000
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #1b1830;
+            --ink: #f6f3ff;
+            --card: #2a2547;
+            --sh: #000
+        }
+
+        html {
+            scroll-padding-top: 70px
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 500 17px/1.6 "Space Grotesk", system-ui, sans-serif
+        }
+
+        nav {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 5;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 14px;
+            background: var(--y);
+            border-bottom: 4px solid #111
+        }
+
+        nav a {
+            flex: none;
+            color: #111;
+            text-decoration: none;
+            font-weight: 700;
+            background: #fff;
+            border: 3px solid #111;
+            padding: 4px 12px;
+            box-shadow: 3px 3px 0 #111
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            background: var(--p);
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 #111;
+            outline: none
+        }
+
+        .wrap {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 16px
+        }
+
+        .cover {
+            background: var(--p);
+            border-bottom: 6px solid #111;
+            padding: 48px 0 56px;
+            color: #111
+        }
+
+        .brand {
+            display: inline-block;
+            font: 800 28px/1.2 "Cairo", sans-serif;
+            background: var(--y);
+            border: 4px solid #111;
+            padding: 2px 18px;
+            box-shadow: 6px 6px 0 #111;
+            transform: rotate(-2deg)
+        }
+
+        .cover h1 {
+            font-size: clamp(40px, 10vw, 84px);
+            line-height: .98;
+            margin: 28px 0 16px;
+            letter-spacing: -2px;
+            text-shadow: 4px 4px 0 #fff
+        }
+
+        .cover p {
+            max-width: 520px;
+            font-weight: 700;
+            background: #fff;
+            border: 4px solid #111;
+            padding: 10px 14px;
+            box-shadow: 6px 6px 0 #111
+        }
+
+        .toc {
+            display: grid;
+            gap: 16px;
+            margin: 36px 0
+        }
+
+        .toc a {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #111;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            padding: 16px;
+            border: 4px solid #111;
+            box-shadow: 8px 8px 0 var(--sh)
+        }
+
+        .toc a:nth-child(1) {
+            background: var(--c)
+        }
+
+        .toc a:nth-child(2) {
+            background: var(--g)
+        }
+
+        .toc a:nth-child(3) {
+            background: var(--y)
+        }
+
+        .toc a:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0 var(--sh)
+        }
+
+        .toc b {
+            font-size: 38px;
+            background: #fff;
+            border: 3px solid #111;
+            padding: 0 10px
+        }
+
+        h2 {
+            font-size: clamp(30px, 6vw, 48px);
+            line-height: 1.05;
+            margin: 60px 0 20px;
+            background: var(--c);
+            color: #111;
+            border: 4px solid #111;
+            padding: 14px 18px;
+            box-shadow: 8px 8px 0 var(--sh)
+        }
+
+        #ch2 h2 {
+            background: var(--g)
+        }
+
+        #ch3 h2 {
+            background: var(--y)
+        }
+
+        h3 {
+            font-size: 24px;
+            margin: 34px 0 12px;
+            display: inline-block;
+            background: var(--p);
+            color: #111;
+            border: 3px solid #111;
+            padding: 2px 12px;
+            box-shadow: 4px 4px 0 var(--sh)
+        }
+
+        .box {
+            background: var(--card);
+            border: 4px solid #111;
+            box-shadow: 8px 8px 0 var(--sh);
+            padding: 16px 20px;
+            margin: 18px 0
+        }
+
+        .box.key {
+            background: var(--y);
+            color: #111
+        }
+
+        .term {
+            font-weight: 700;
+            background: var(--p);
+            color: #111;
+            padding: 0 6px;
+            border: 2px solid #111
+        }
+
+        dl {
+            margin: 0
+        }
+
+        dt {
+            font-weight: 700;
+            margin-top: 12px
+        }
+
+        dd {
+            margin: 2px 0 0 0
+        }
+
+        .scroll {
+            overflow-x: auto;
+            margin: 16px 0
+        }
+
+        table {
+            border-collapse: collapse;
+            background: var(--card);
+            border: 4px solid #111;
+            min-width: 100%
+        }
+
+        th,
+        td {
+            border: 3px solid #111;
+            padding: 8px 12px;
+            text-align: left
+        }
+
+
+        th {
+            background: #111;
+            color: #fff
+        }
+
+        table.tt td,
+        table.tt th {
+            text-align: center;
+            width: 1%;
+            white-space: nowrap
+        }
+
+        table.tt td:last-child {
+            background: var(--g);
+            color: #111;
+            font-weight: 700
+        }
+
+        .q {
+            margin: 22px 0
+        }
+
+        .q p {
+            margin: 0 0 8px
+        }
+
+        .q .tag {
+            display: inline-block;
+            font-weight: 700;
+            background: #111;
+            color: #fff;
+            padding: 0 10px;
+            margin-right: 6px
+        }
+
+        details {
+            background: var(--c);
+            color: #111;
+            border: 3px solid #111;
+            box-shadow: 4px 4px 0 var(--sh);
+            padding: 8px 14px;
+            margin: 8px 0 0
+        }
+
+        details[open] {
+            background: var(--g)
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        summary:focus-visible {
+            outline: 3px solid #111;
+            outline-offset: 3px
+        }
+
+        details>div {
+            margin-top: 8px
+        }
+
+        .flow {
+            display: grid;
+            gap: 10px;
+            margin: 16px 0
+        }
+
+        .flow div {
+            border: 3px solid #111;
+            padding: 8px 12px;
+            background: var(--card);
+            box-shadow: 4px 4px 0 var(--sh);
+            font-weight: 700
+        }
+
+        .flow .cpu {
+            background: var(--y);
+            color: #111
+        }
+
+        .img-summary {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+            margin: 16px 0
+        }
+
+        .img-summary > .box {
+            min-width: 0
+        }
+
+        .img-summary ul {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 14px;
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        .img-summary li {
+            min-width: 0
+        }
+
+        .img-summary img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto
+        }
+        
+        footer {
+            margin-top: 70px;
+            background: #111;
+            color: #fff;
+            border-top: 6px solid var(--p);
+            padding: 28px 16px;
+            text-align: center
+        }
+
+        footer b {
+            font: 800 26px "Cairo", sans-serif;
+            color: var(--y)
+        }
+
+        .ar {
+            direction: rtl;
+            text-align: right;
+            font: 600 18px/1.9 "Cairo", system-ui, sans-serif;
+            background: var(--card);
+            border: 4px solid #111;
+            border-right: 14px solid var(--p);
+            box-shadow: -8px 8px 0 var(--sh);
+            padding: 14px 18px;
+            margin: 18px 0
+        }
+
+        .ar h4 {
+            margin: 0 0 6px;
+            font: 800 22px "Cairo", sans-serif;
+            display: inline-block;
+            background: var(--y);
+            color: #111;
+            border: 3px solid #111;
+            padding: 0 12px
+        }
+
+        .ar ul {
+            margin: 6px 0;
+            padding: 0 20px 0 0
+        }
+
+        h2 small {
+            display: block;
+            font: 800 .55em/1.4 "Cairo", sans-serif;
+            direction: rtl;
+            text-align: right;
+            margin-top: 6px
+        }
+
+        figure {
+            margin: 18px 0;
+            background: var(--card);
+            border: 4px solid #111;
+            box-shadow: 8px 8px 0 var(--sh);
+            padding: 10px;
+            overflow-x: auto
+        }
+
+        figure svg {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto
+        }
+
+        figcaption {
+            font-weight: 700;
+            margin-top: 6px;
+            text-align: center;
+            font-size: 15px
+        }
+
+        svg text {
+            fill: var(--ink);
+            font: 700 13px "Space Grotesk", sans-serif
+        }
+
+        svg text.k {
+            fill: #111
+        }
+
+        svg text.lb {
+            fill: #111;
+            paint-order: stroke;
+            stroke: var(--p);
+            stroke-width: 5px;
+            stroke-linejoin: round
+        }
+
+        .w {
+            stroke: var(--ink);
+            stroke-width: 2.5;
+            fill: none
+        }
+
+        .b {
+            stroke: var(--ink);
+            stroke-width: 2.5
+        }
+
+        .g {
+            fill: var(--y);
+            stroke: var(--ink);
+            stroke-width: 2.5
+        }
+
+        .d {
+            stroke-dasharray: 6 4
+        }
+
+        .stack div {
+            color: #111;
+            border: 3px solid #111;
+            padding: 10px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: -3px
+        }
+
+        .ifs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin: 16px 0
+        }
+
+        .ifs div {
+            color: #111;
+            border: 4px solid #111;
+            box-shadow: 6px 6px 0 var(--sh);
+            padding: 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 15px
+        }
+
+        @media (max-width:520px) {
+            body {
+                font-size: 16px
+            }
+
+            .box {
+                padding: 12px 14px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="gand" viewBox="0 0 50 40">
+                <path class="g" d="M2 2H28A18 18 0 0 1 28 38H2Z" />
+            </symbol>
+            <symbol id="gor" viewBox="0 0 50 40">
+                <path class="g" d="M2 2Q32 2 48 20Q32 38 2 38Q14 20 2 2Z" />
+            </symbol>
+            <symbol id="gnot" viewBox="0 0 50 40">
+                <path class="g" d="M2 2L38 20L2 38Z" />
+                <circle class="g" cx="42" cy="20" r="4" />
+            </symbol>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 0L10 5L0 10z" style="fill:var(--ink)" />
+            </marker>
+        </defs>
+    </svg>
+    <nav>
+        <a href="#top">Cover</a>
+        <a href="#ch1">7-1 Hardware</a>
+        <a href="#ch2">7-2 Software</a>
+        <a href="#ch3">7-3Logic</a>
+        <a href="#images">Main Lessons Summary</a>
+    </nav>
+
+    <header class="cover" id="top">
+        <div class="wrap">
+            <span class="brand">الباشمبرمج</span>
+            <h1>Information Study: How Computers Work</h1>
+            <p>Components, software and logic circuits. Read the points, try the questions, then tap to check your
+                answers.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="toc">
+            <a href="#ch1"><b>7-1</b>Computer Configuration</a>
+            <a href="#ch2"><b>7-2</b>Computer Software</a>
+            <a href="#ch3"><b>7-3</b>Logic Circuits</a>
+        </div>
+
+        <!-- CHAPTER 1 -->
+        <section id="ch1">
+            <h2>7-1 Computer Configuration<small lang="ar">7-1 مكوّنات الحاسوب</small></h2>
+
+            <h3>The five major components</h3>
+            <div class="box">
+                <dl>
+                    <dt><span class="term">Hardware</span></dt>
+                    <dd>Devices such as the main computer unit and peripheral devices.</dd>
+                    <dt><span class="term">Peripheral devices</span></dt>
+                    <dd>Devices used by connecting them to a computer: keyboard, mouse, display, printer.</dd>
+                </dl>
+            </div>
+            <div class="box key">A computer has five components: <b>control unit, arithmetic unit, memory unit, input
+                    unit, output unit.</b> The control unit and arithmetic unit together are the <b>CPU</b> (central
+                processing unit).</div>
+
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th>Component</th>
+                        <th>Role</th>
+                        <th>Examples</th>
+                    </tr>
+                    <tr>
+                        <td>Control unit</td>
+                        <td>Executes instructions and issues commands to each function.</td>
+                        <td rowspan="2">CPU</td>
+                    </tr>
+                    <tr>
+                        <td>Arithmetic unit</td>
+                        <td>Performs calculations.</td>
+                    </tr>
+                    <tr>
+                        <td>Main memory (Memory)</td>
+                        <td>Temporarily stores programs and data.</td>
+                        <td>Main memory</td>
+                    </tr>
+                    <tr>
+                        <td>Secondary memory (Storage)</td>
+                        <td>Long-term storage of programs and data.</td>
+                        <td>Hard disk, SSD, USB memory</td>
+                    </tr>
+                    <tr>
+                        <td>Input device</td>
+                        <td>Inputs information from outside.</td>
+                        <td>Keyboard, mouse, scanner</td>
+                    </tr>
+                    <tr>
+                        <td>Output device</td>
+                        <td>Outputs information outside the computer.</td>
+                        <td>Display, printer</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="ar" lang="ar" dir="rtl">
+                <h4>المكوّنات الخمسة للحاسوب</h4>
+                <ul>
+                    <li><b>العتاد (Hardware):</b> الأجهزة مثل وحدة الحاسوب الرئيسية والأجهزة الطرفية.</li>
+                    <li><b>الأجهزة الطرفية:</b> أجهزة توصَّل بالحاسوب مثل لوحة المفاتيح والفأرة والشاشة والطابعة.</li>
+                    <li><b>وحدة التحكم:</b> تنفّذ التعليمات وتصدر الأوامر لكل الأجزاء.</li>
+                    <li><b>وحدة الحساب:</b> تجري العمليات الحسابية. وحدة التحكم مع وحدة الحساب تُسمّيان معًا <b>المعالج
+                            (CPU)</b>.</li>
+                    <li><b>الذاكرة الرئيسية:</b> تخزّن البرامج والبيانات مؤقتًا.</li>
+                    <li><b>الذاكرة الثانوية (التخزين):</b> للتخزين طويل الأمد، مثل القرص الصلب وSSD وذاكرة USB.</li>
+                    <li><b>وحدة الإدخال:</b> تُدخل المعلومات من الخارج (لوحة المفاتيح، الفأرة، الماسح الضوئي).</li>
+                    <li><b>وحدة الإخراج:</b> تُخرج المعلومات خارج الحاسوب (الشاشة، الطابعة).</li>
+                </ul>
+            </div>
+            <h3>How they connect</h3>
+            <figure><svg viewBox="0 0 560 300" width="560" role="img"
+                    aria-label="Relationship of the five major components">
+                    <path class="w" d="M280 68V88M210 46H70V198M350 46H490V198M350 58H410V208H352M210 58H150V277H208"
+                        marker-end="url(#ah)" />
+                    <path class="w d" d="M130 220H208M352 228H428M268 200V126M292 126V198M268 242V260M292 260V242"
+                        marker-end="url(#ah)" />
+                    <rect class="w" x="190" y="8" width="180" height="136" /><text x="198" y="26">CPU</text>
+                    <rect class="b" style="fill:var(--c)" x="210" y="34" width="140" height="34" /><text class="k"
+                        x="280" y="56" text-anchor="middle">Control unit</text>
+                    <rect class="b" style="fill:var(--g)" x="210" y="90" width="140" height="34" /><text class="k"
+                        x="280" y="112" text-anchor="middle">Arithmetic unit</text>
+                    <rect class="b" style="fill:var(--y)" x="10" y="200" width="120" height="40" /><text class="k"
+                        x="70" y="225" text-anchor="middle">Input device</text>
+                    <rect class="b" style="fill:var(--p)" x="210" y="200" width="140" height="40" /><text class="k"
+                        x="280" y="225" text-anchor="middle">Main memory</text>
+                    <rect class="b" style="fill:var(--p)" x="210" y="262" width="140" height="34" /><text class="k"
+                        x="280" y="284" text-anchor="middle">Secondary memory</text>
+                    <rect class="b" style="fill:var(--y)" x="430" y="200" width="120" height="40" /><text class="k"
+                        x="490" y="225" text-anchor="middle">Output device</text>
+                    <path class="w" d="M400 270H440" marker-end="url(#ah)" /><text x="448" y="274">Control</text>
+                    <path class="w d" d="M400 288H440" marker-end="url(#ah)" /><text x="448" y="292">Data</text>
+                </svg>
+                <figcaption>Solid arrows: flow of control. Dashed arrows: flow of data. Used by the Warm Up and Try
+                    questions that ask you to fill the blanks.</figcaption>
+            </figure>
+            <div class="flow">
+                <div>Input device → Main memory (data)</div>
+                <div class="cpu">CPU: Control unit ⇄ Arithmetic unit ⇄ Main memory</div>
+                <div>Main memory ⇄ Secondary memory</div>
+                <div>Main memory → Output device</div>
+                <div>The control unit sends control signals to every device.</div>
+            </div>
+
+            <h3>Interfaces</h3>
+            <div class="ifs">
+                <div style="background:var(--c)">🖥️ ⇄ ⌨️ 🖨️ 💾<br>USB</div>
+                <div style="background:var(--g)">🖥️ ⇄ 📺 🔊<br>HDMI</div>
+                <div style="background:var(--y)">🖥️ ⇄ 📡 🌐<br>Ethernet</div>
+            </div>
+            <div class="box">An <span class="term">interface</span> mediates the exchange of information between the
+                main computer and peripheral devices.
+                <dl>
+                    <dt><span class="term">USB</span></dt>
+                    <dd>The most widely used interface for peripherals: printers, keyboards, external hard drives.</dd>
+                    <dt><span class="term">HDMI</span></dt>
+                    <dd>Sends video, audio and other data through one cable. Used with digital TVs and audio equipment.
+                    </dd>
+                    <dt><span class="term">Ethernet</span></dt>
+                    <dd>Standard for wired LANs at home or the office. Used with hubs and routers.</dd>
+                </dl>
+            </div>
+
+            <div class="ar" lang="ar" dir="rtl">
+                <h4>الواجهات (Interfaces)</h4>
+                <ul>
+                    <li><b>الواجهة:</b> مكوّن يتوسط تبادل المعلومات بين الحاسوب والأجهزة الطرفية.</li>
+                    <li><b>USB:</b> أكثر الواجهات استخدامًا للأجهزة الطرفية (الطابعات ولوحات المفاتيح والأقراص الصلبة
+                        الخارجية).</li>
+                    <li><b>HDMI:</b> ينقل الفيديو والصوت وغيرهما عبر كابل واحد (التلفزيونات الرقمية وأجهزة الصوت).</li>
+                    <li><b>Ethernet:</b> معيار الشبكات المحلية السلكية (LAN) في المنزل والمكتب (الموزّعات والراوترات).
+                    </li>
+                </ul>
+            </div>
+            <h3>Warm up</h3>
+            <div class="q box">
+                <p><span class="tag">1</span>In the component diagram, the control unit sends control to all devices,
+                    and data starts at the input device. Name the arithmetic unit, input, main memory, output and
+                    secondary memory positions.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>Control unit (C) · Arithmetic unit (D) · Input device (A) · Main memory (E) · Output device (B)
+                        · Secondary memory (F)</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">2</span>Which are output devices? Memory, Display, SSD, Mouse, Keyboard, Printer,
+                    Hard disk, USB memory.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>Display and Printer.</div>
+                </details>
+            </div>
+
+            <h3>Try it</h3>
+            <div class="q box">
+                <p><span class="tag">1</span>Diagram: CPU holds the control and arithmetic units (either order). Input
+                    device → main memory → output device. Main memory ⇄ secondary memory. Name every block.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>Control unit and arithmetic unit (C, D) · Input device (A) · Main memory device (E) · Secondary
+                        memory (F) · Output device (B)</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">2</span>Match each to: arithmetic/control unit, main memory, secondary memory,
+                    input, output. Options: Memory, Display, SSD, Mouse, Keyboard, Printer, Hard disk, USB memory, CPU.
+                </p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>Arithmetic/control unit: CPU · Main memory: Memory · Secondary memory: SSD, Hard disk, USB
+                        memory · Input: Mouse, Keyboard · Output: Display, Printer</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">3</span>Fill in: ( 1 ) is the main memory and exchanges data directly with the CPU.
+                    ( 2 ) is also called secondary memory and stores large amounts of data. Options: Memory, Hardware,
+                    Interface, Storage.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>1 = Memory · 2 = Storage</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">4</span>Name the interface: (1) video and audio through a single cable; (2) the
+                    most common peripheral interface; (3) wired LAN standard.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>(1) HDMI · (2) USB · (3) Ethernet</div>
+                </details>
+            </div>
+
+            <h3>Exercise</h3>
+            <div class="q box">
+                <p><span class="tag">1</span>Which statement describes the control unit? A: performs calculations. B:
+                    executes instructions and issues commands to each function. C: temporarily stores programs and data.
+                    D: inputs information from outside.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>B</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">2</span>Classify: Display, HDD, Keyboard, CPU, Main memory, as input, output,
+                    control/arithmetic unit, main memory device, or secondary memory.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>Display: output · HDD: secondary memory · Keyboard: input · CPU: control/arithmetic unit · Main
+                        memory: main memory device</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">3</span>Pick all peripheral devices: Display, SSD, Memory, CPU, Keyboard, USB
+                    memory.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>Display, SSD, Keyboard, USB memory. Memory and CPU sit inside the main computer unit.</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">4</span>Which statement is about interfaces? A: devices connected to a computer. B:
+                    the computer and peripherals. C: devices that temporarily store data. D: a component that mediates
+                    the exchange of information between computer and peripherals.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>D</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">5</span>Pick the interface: Keyboard, Router, Audio equipment. Options: Ethernet,
+                    HDMI, SSD, USB.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>Keyboard: USB · Router: Ethernet · Audio equipment: HDMI</div>
+                </details>
+            </div>
+        </section>
+
+        <!-- CHAPTER 2 -->
+        <section id="ch2">
+            <h2>7-2 Computer Software<small lang="ar">7-2 برمجيات الحاسوب</small></h2>
+
+            <h3>Hardware and software</h3>
+            <div class="box">
+                <dl>
+                    <dt><span class="term">Hardware</span></dt>
+                    <dd>The physical devices: CPU, memory, storage.</dd>
+                    <dt><span class="term">Software</span></dt>
+                    <dd>Programs and data that run on hardware.</dd>
+                    <dt><span class="term">System software</span></dt>
+                    <dd>Software necessary for operating the hardware.</dd>
+                    <dt><span class="term">Operating system (OS)</span></dt>
+                    <dd>System software that handles a computer’s basic functions: task, memory and file management.
+                        Windows, macOS and Android OS are examples.</dd>
+                    <dt><span class="term">Application software</span></dt>
+                    <dd>Runs on top of system software. Word processors and spreadsheets are examples.</dd>
+                    <dt><span class="term">Device driver</span></dt>
+                    <dd>A program that controls communication between a connected device and the software on a computer.
+                        Often just “driver”.</dd>
+                </dl>
+            </div>
+            <figure>
+                <div class="stack">
+                    <div style="background:var(--p)">Application software: word processor, spreadsheet</div>
+                    <div style="background:var(--y)">System software: operating system (Windows, macOS, Android OS) +
+                        device drivers</div>
+                    <div style="background:var(--c)">Hardware: CPU, memory, storage, peripherals</div>
+                </div>
+                <figcaption>Each layer runs on top of the layer below it</figcaption>
+            </figure>
+            <div class="box key">Application software cannot run without system software. Smartphones have an OS too:
+                iOS on iPhone, Android OS on Android phones.</div>
+
+            <div class="ar" lang="ar" dir="rtl">
+                <h4>البرمجيات والعتاد</h4>
+                <ul>
+                    <li><b>العتاد (Hardware):</b> الأجهزة المادية مثل المعالج والذاكرة والتخزين.</li>
+                    <li><b>البرمجيات (Software):</b> البرامج والبيانات التي تعمل على العتاد.</li>
+                    <li><b>برمجيات النظام:</b> البرمجيات اللازمة لتشغيل العتاد.</li>
+                    <li><b>نظام التشغيل (OS):</b> نوع من برمجيات النظام يتولى الوظائف الأساسية للحاسوب مثل إدارة المهام
+                        والذاكرة والملفات. أمثلة: Windows وmacOS وAndroid.</li>
+                    <li><b>برمجيات التطبيقات:</b> تعمل فوق برمجيات النظام، مثل معالجات النصوص والجداول الإلكترونية.</li>
+                    <li><b>مشغّل الجهاز (Driver):</b> برنامج يتحكم في الاتصال بين الجهاز المتصل والبرمجيات على الحاسوب.
+                    </li>
+                    <li>لا تعمل برمجيات التطبيقات بدون برمجيات النظام، وللهواتف الذكية نظام تشغيل أيضًا (iOS وAndroid).
+                    </li>
+                </ul>
+            </div>
+            <h3>Warm up</h3>
+            <div class="q box">
+                <p><span class="tag">1</span>True (○) or false (×)? A: Software used for specific tasks (OS). B:
+                    Smartphones have no OS. C: An OS is system software essential for operating hardware. D: Application
+                    software cannot run without system software.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>A × (that describes application software) · B × · C ○ · D ○</div>
+                </details>
+            </div>
+
+            <h3>Try it</h3>
+            <div class="q box">
+                <p><span class="tag">1</span>Types of software include ( 1 ) software and ( 2 ) software. ( 1 ) software
+                    includes ( 3 ), such as Windows and macOS. ( 2 ) software includes word processors and spreadsheets.
+                </p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>1 = system · 2 = application · 3 = operating system (OS)</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">2</span>What is software that controls and operates devices connected to a computer
+                    called?</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>A device driver.</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">3</span>Answer “a” for operating system or “b” for application software. A: a
+                    program for a specific purpose. B: controls software and hardware. C: includes word processors and
+                    spreadsheets. D: part of the system software.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>A b · B a · C b · D a</div>
+                </details>
+            </div>
+
+            <h3>Exercise</h3>
+            <div class="q box">
+                <p><span class="tag">1</span>Match: Operating system, Hardware, Application software. Options: Memory,
+                    Spreadsheet software, Windows, macOS, CPU, Document processing software.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>OS: Windows, macOS · Hardware: Memory, CPU · Application software: Spreadsheet software,
+                        Document processing software</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">2</span>Which statement is correct about device drivers? A: system software like
+                    Windows. B: also called application software. C: controls communication between connected devices
+                    and the software. D: the software necessary for operating hardware.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>C</div>
+                </details>
+            </div>
+        </section>
+
+        <!-- CHAPTER 3 -->
+        <section id="ch3">
+            <h2>7-3 Logic Circuits<small lang="ar">7-3 الدوائر المنطقية</small></h2>
+
+            <h3>Logic basics</h3>
+            <div class="box">
+                <dl>
+                    <dt><span class="term">Logical operations</span></dt>
+                    <dd>Operations using 0 and 1. A computer treats 1 as true and 0 as false.</dd>
+                    <dt><span class="term">Logic circuit</span></dt>
+                    <dd>A circuit designed to perform logical operations.</dd>
+                    <dt><span class="term">Truth table</span></dt>
+                    <dd>Shows every combination of inputs and the output of a logic circuit.</dd>
+                </dl>
+            </div>
+
+            <h3>AND gate</h3>
+            <p>Outputs 1 only when all inputs are 1.</p>
+            <figure><svg viewBox="0 0 180 70" width="220" role="img" aria-label="AND gate">
+                    <path class="w" d="M24 25H52M24 45H52M96 35H146" />
+                    <use href="#gand" x="50" y="15" width="50" height="40" /><text x="6" y="29">A</text><text x="6"
+                        y="49">B</text><text x="152" y="39">X</text>
+                </svg></figure>
+            <div class="scroll">
+                <table class="tt">
+                    <tr>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>X</th>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>1</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>1</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>OR gate</h3>
+            <p>Outputs 1 if at least one input is 1.</p>
+            <figure><svg viewBox="0 0 180 70" width="220" role="img" aria-label="OR gate">
+                    <path class="w" d="M24 25H56M24 45H56M98 35H146" />
+                    <use href="#gor" x="50" y="15" width="50" height="40" /><text x="6" y="29">A</text><text x="6"
+                        y="49">B</text><text x="152" y="39">X</text>
+                </svg></figure>
+            <div class="scroll">
+                <table class="tt">
+                    <tr>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>X</th>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>1</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>0</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>1</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>NOT circuit</h3>
+            <p>Outputs the opposite of the input (also called an inverter).</p>
+            <figure><svg viewBox="0 0 180 70" width="220" role="img" aria-label="NOT circuit">
+                    <path class="w" d="M24 35H52M96 35H146" />
+                    <use href="#gnot" x="50" y="15" width="50" height="40" /><text x="6" y="39">A</text><text x="152"
+                        y="39">X</text>
+                </svg></figure>
+            <div class="scroll">
+                <table class="tt">
+                    <tr>
+                        <th>A</th>
+                        <th>X</th>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>0</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>Half and full adders</h3>
+            <div class="box">
+                <b>Half adder:</b> adds two single digits using AND, OR and NOT gates. C is the carry, S is the sum: C =
+                A AND B, and S = (A OR B) AND NOT C.
+                <div class="scroll">
+                    <table class="tt">
+                        <tr>
+                            <th>A</th>
+                            <th>B</th>
+                            <th>C</th>
+                            <th>S</th>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>0</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>0</td>
+                        </tr>
+                    </table>
+                </div>
+                <b>Full adder:</b> also handles the carry from the lower bit (Cin) and the carry to the higher bit
+                (Cout). It is built from two half adders and an OR gate.
+                <figure><svg viewBox="0 0 430 190" width="430" role="img" aria-label="Half adder circuit">
+                        <path class="w"
+                            d="M30 25H152M60 25V120H156M30 140H156M90 140V45H152M196 35H396M230 35V90H262M306 90H318V110H332M198 130H332M376 120H396" />
+                        <circle cx="60" cy="25" r="4" style="fill:var(--ink)" />
+                        <circle cx="90" cy="140" r="4" style="fill:var(--ink)" />
+                        <circle cx="230" cy="35" r="4" style="fill:var(--ink)" />
+                        <use href="#gand" x="150" y="15" width="50" height="40" />
+                        <use href="#gor" x="150" y="110" width="50" height="40" />
+                        <use href="#gnot" x="260" y="70" width="50" height="40" />
+                        <use href="#gand" x="330" y="100" width="50" height="40" />
+                        <text x="8" y="29">A</text><text x="8" y="144">B</text><text x="402" y="39">C</text><text
+                            x="402" y="124">S</text>
+                        <text class="lb" x="204" y="27">a</text><text class="lb" x="204" y="124">b</text><text
+                            class="lb" x="310" y="82">c</text><text class="lb" x="380" y="114">d</text>
+                    </svg>
+                    <figcaption>Half adder. Points a to d are used by Try 3 and Exercise 3.</figcaption>
+                </figure>
+                <figure><svg viewBox="0 0 450 190" width="450" role="img" aria-label="Full adder circuit">
+                        <path class="w"
+                            d="M26 38H80M26 62H80M150 40H332M150 62H170V100H190M26 130H190M260 100H300V60H332M260 130H400M378 50H400" />
+                        <rect class="b" style="fill:var(--c)" x="80" y="20" width="70" height="60" /><text class="k"
+                            x="115" y="46" text-anchor="middle">Half</text><text class="k" x="115" y="62"
+                            text-anchor="middle">adder</text>
+                        <rect class="b" style="fill:var(--g)" x="190" y="85" width="70" height="60" /><text class="k"
+                            x="225" y="111" text-anchor="middle">Half</text><text class="k" x="225" y="127"
+                            text-anchor="middle">adder</text>
+                        <use href="#gor" x="330" y="30" width="50" height="40" />
+                        <text x="8" y="42">A</text><text x="8" y="66">B</text><text x="2" y="134">Cin</text><text
+                            x="404" y="54">Cout</text><text x="404" y="134">S</text>
+                        <text class="lb" x="240" y="34">a</text><text class="lb" x="154" y="56">b</text><text class="lb"
+                            x="264" y="94">c</text><text class="lb" x="270" y="124">d</text><text class="lb" x="386"
+                            y="44">e</text><text class="lb" x="372" y="124">f</text>
+                    </svg>
+                    <figcaption>Full adder: two half adders and an OR gate. Points a to f are used by Try 4 and Exercise
+                        4.</figcaption>
+                </figure>
+            </div>
+
+            <div class="ar" lang="ar" dir="rtl">
+                <h4>الدوائر المنطقية</h4>
+                <ul>
+                    <li><b>العمليات المنطقية:</b> عمليات تُجرى بالرقمين 0 و1، والحاسوب يعتبر 1 صحيحًا و0 خطأً.</li>
+                    <li><b>الدارة المنطقية:</b> دارة مصمَّمة لتنفيذ العمليات المنطقية.</li>
+                    <li><b>جدول الحقيقة:</b> جدول يعرض كل تركيبات المدخلات والمخرجات.</li>
+                    <li><b>بوابة AND:</b> تعطي 1 فقط عندما تكون كل المدخلات 1.</li>
+                    <li><b>بوابة OR:</b> تعطي 1 إذا كان مدخل واحد على الأقل 1.</li>
+                    <li><b>دارة NOT (العاكس):</b> تعطي عكس المدخل.</li>
+                    <li><b>نصف الجامع:</b> يجمع رقمين من خانة واحدة ويتكوّن من بوابات AND وOR وNOT. الخرج C هو الحمل وS
+                        هو المجموع.</li>
+                    <li><b>الجامع الكامل:</b> يأخذ في الحسبان الحمل القادم من الخانة الأدنى والحمل المرسل إلى الخانة
+                        الأعلى، ويتكوّن من نصفي جامع وبوابة OR.</li>
+                </ul>
+            </div>
+            <h3>Warm up</h3>
+            <div class="q box">
+                <p><span class="tag">1</span>Name the AND gate and write its truth table.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>AND circuit. X is 1 only when A = 1 and B = 1: (0,0)→0, (0,1)→0, (1,0)→0, (1,1)→1.</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">2</span>(A AND B) goes into an OR gate with (NOT B). Write the truth table for X.
+                </p>
+                <figure><svg viewBox="0 0 330 130" width="330" role="img" aria-label="Circuit: AND and NOT into OR">
+                        <path class="w"
+                            d="M24 20H82M24 100H82M50 100V40H82M126 30H160V55H192M126 100H160V75H192M238 65H290" />
+                        <circle cx="50" cy="100" r="4" style="fill:var(--ink)" />
+                        <use href="#gand" x="80" y="10" width="50" height="40" />
+                        <use href="#gnot" x="80" y="80" width="50" height="40" />
+                        <use href="#gor" x="190" y="45" width="50" height="40" /><text x="6" y="24">A</text><text x="6"
+                            y="104">B</text><text x="296" y="69">X</text>
+                    </svg></figure>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>(0,0)→1 · (0,1)→0 · (1,0)→1 · (1,1)→1</div>
+                </details>
+            </div>
+
+            <h3>Try it</h3>
+            <div class="q box">
+                <p><span class="tag">1</span>Name the OR gate and write its truth table.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>OR circuit: (0,0)→0 · (0,1)→1 · (1,0)→1 · (1,1)→1</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">2</span>A AND (NOT B) goes through a NOT gate to give X. Write the truth table.</p>
+                <figure><svg viewBox="0 0 340 120" width="340" role="img" aria-label="Circuit: NOT, AND, NOT">
+                        <path class="w" d="M24 40H142M24 90H62M106 90H122V60H142M186 50H212M256 50H300" />
+                        <use href="#gnot" x="60" y="70" width="50" height="40" />
+                        <use href="#gand" x="140" y="30" width="50" height="40" />
+                        <use href="#gnot" x="210" y="30" width="50" height="40" /><text x="6" y="44">A</text><text x="6"
+                            y="94">B</text><text x="306" y="54">X</text>
+                    </svg></figure>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>X = NOT(A AND NOT B): (0,0)→1 · (0,1)→1 · (1,0)→0 · (1,1)→1</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">3</span>Half adder, A = 0 and B = 1. Find a (AND), b (OR), c (NOT a) and d (b AND
+                    c).</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>a = 0 · b = 1 · c = 1 · d = 1</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">4</span>Full adder, A = 1, B = 1, Cin = 0. Find a to f. (a, b: first half adder’s C
+                    and S. c, d: second half adder’s C and S with inputs b and Cin. e = a OR c. f = d.)</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>a = 1 · b = 0 · c = 0 · d = 0 · e = 1 · f = 0</div>
+                </details>
+            </div>
+
+            <h3>Exercise</h3>
+            <div class="q box">
+                <p><span class="tag">1</span>Name the NOT gate and write its truth table.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>NOT circuit (inverter): 0→1, 1→0.</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">2</span>(A OR B) and NOT(A AND B) feed an AND gate to give X. Write the truth
+                    table.</p>
+                <figure><svg viewBox="0 0 420 180" width="420" role="img" aria-label="Circuit: OR, AND, NOT into AND">
+                        <path class="w"
+                            d="M24 30H102M50 30V120H102M24 150H70V50H102M70 140H102M148 40H268V70H292M146 130H202M246 130H268V90H292M336 80H380" />
+                        <circle cx="50" cy="30" r="4" style="fill:var(--ink)" />
+                        <circle cx="70" cy="140" r="4" style="fill:var(--ink)" />
+                        <use href="#gor" x="100" y="20" width="50" height="40" />
+                        <use href="#gand" x="100" y="110" width="50" height="40" />
+                        <use href="#gnot" x="200" y="110" width="50" height="40" />
+                        <use href="#gand" x="290" y="60" width="50" height="40" /><text x="6" y="34">A</text><text x="6"
+                            y="154">B</text><text x="386" y="84">X</text>
+                    </svg></figure>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>(0,0)→0 · (0,1)→1 · (1,0)→1 · (1,1)→0</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">3</span>Half adder, A = 1 and B = 1. Find a to d.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>a = 1 · b = 1 · c = 0 · d = 0</div>
+                </details>
+            </div>
+            <div class="q box">
+                <p><span class="tag">4</span>Full adder, A = 1, B = 0, Cin = 1. Find a to f.</p>
+                <details>
+                    <summary>Show answer</summary>
+                    <div>a = 0 · b = 1 · c = 1 · d = 0 · e = 1 · f = 0</div>
+                </details>
+            </div>
+        </section>
+
+        <!--Main Lessons Summary-->
+        <section class="img-summary" id="images">
+            <h2>Summary<small lang="ar">ملخص الدروس</small></h2>
+            <div class="box">
+                <ul>
+                    <li><img src="images/English_content_guidelines_for_s…_da71ff77_2K.jpg" alt="Summary 7-1"></li>
+                    <li><img src="images/English_content_for_language_sch…_4786641a_2K.jpg" alt="Summary 7-2"></li>
+                    <li><img src="images/English_educational_content_rules_9faa0c3d_2K.jpg" alt="Summary 7-3"></li>
+                </ul>
+            </div>
+    </main>
+
+    <footer><b>الباشمبرمج</b>
+        <div>Information Study · Chapters 7-1 to 7-3</div>
+    </footer>
+</body>
+
+</html>
